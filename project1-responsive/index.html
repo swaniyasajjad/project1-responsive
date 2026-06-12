@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DecodeLabs | Responsive Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <div class="logo">DecodeLabs</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        ☰
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page-level CSS Grid: Header / Sidebar / Main / Footer -->
+  <div class="page-grid">
+
+    <main class="main-content" id="main">
+      <section class="hero" id="home">
+        <h1>Build the Future</h1>
+        <p>A strategic execution framework for full-stack interns.</p>
+        <button class="cta-btn" id="ctaBtn">Get Started</button>
+      </section>
+
+      <!-- Container query demo wrapper -->
+      <section class="content-grid" id="services">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🎨</div>
+          <h2>Design</h2>
+          <p>Warm, grounded aesthetics following 2025 UI/UX standards.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">💻</div>
+          <h2>Develop</h2>
+          <p>Semantic HTML5, CSS Grid/Flexbox, and clean JavaScript.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">🚀</div>
+          <h2>Deploy</h2>
+          <p>Mobile-first, accessible, and performance-optimized.</p>
+        </article>
+      </section>
+
+      <section class="about" id="about">
+        <h2>About This Project</h2>
+        <p>This is a responsive frontend interface built with pure HTML, CSS, and JavaScript — no frameworks. It adapts smoothly between mobile, tablet, and desktop layouts using CSS Grid, Flexbox, and container queries.</p>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-label="Quick links">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="sidebar-card">
+        <h3>Did You Know?</h3>
+        <p>This sidebar collapses above the content on mobile, and sits beside it on desktop — pure CSS Grid, no media query needed for placement.</p>
+      </div>
+    </aside>
+
+    <footer class="footer" id="contact">
+      <p>&copy; 2026 DecodeLabs. All rights reserved.</p>
+      <p>📞 +91 89330 06408 | ✉ decodelabs.tech@gmail.com</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

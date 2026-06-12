@@ -1,0 +1,312 @@
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --mocha-mousse: #A5856F;
+  --mocha-mousse-dark: #8c6f5a;
+  --ethereal-blue: #A0D4E0;
+  --moonlit-grey: #F2F0EA;
+  --text-dark: #3a3a3a;
+  --focus-ring: #2b6cb0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', 'Roboto', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--moonlit-grey);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Inter', 'Montserrat', sans-serif;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== Accessibility: Skip Link ===== */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--mocha-mousse);
+  color: white;
+  padding: 0.75rem 1.25rem;
+  z-index: 1000;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ===== Accessibility: Focus States ===== */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ===== Header (Flexbox) ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--mocha-mousse);
+  padding: 1rem 5%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: white;
+}
+
+.nav {
+  position: relative;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  color: white;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+  padding: 0.25rem;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  color: var(--mocha-mousse-dark);
+  text-decoration: underline;
+}
+
+/* ===== Page-level CSS Grid: Header(flow) / Sidebar / Main / Footer ===== */
+.page-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "main"
+    "sidebar"
+    "footer";
+  gap: 2rem;
+  padding: 2rem 5%;
+}
+
+.main-content {
+  grid-area: main;
+  display: grid;
+  gap: 2rem;
+  /* Establish a container for container queries */
+  container-type: inline-size;
+  container-name: main-area;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.sidebar h2 {
+  margin-bottom: 0.75rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin-bottom: 1rem;
+}
+
+.sidebar ul li a {
+  color: var(--mocha-mousse-dark);
+  text-decoration: none;
+  display: block;
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+
+.sidebar ul li a:hover {
+  text-decoration: underline;
+}
+
+.sidebar-card {
+  background-color: var(--ethereal-blue);
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.footer {
+  grid-area: footer;
+  background-color: var(--mocha-mousse);
+  color: white;
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  background-color: var(--ethereal-blue);
+  padding: 3rem 1rem;
+  border-radius: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  margin-bottom: 1.5rem;
+}
+
+.cta-btn {
+  background-color: var(--mocha-mousse);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.cta-btn:hover {
+  background-color: var(--mocha-mousse-dark);
+  transform: scale(1.05);
+}
+
+/* ===== Content Grid (CSS Grid - mobile-first single column) ===== */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ===== About ===== */
+.about {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+}
+
+.about h2 {
+  margin-bottom: 1rem;
+}
+
+/* =========================================================
+   CONTAINER QUERIES — respond to .main-content's own width,
+   not the viewport. Useful if sidebar shrinks main area.
+   ========================================================= */
+@container main-area (min-width: 500px) {
+  .content-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container main-area (min-width: 800px) {
+  .content-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ===== Tablet: min-width 768px ===== */
+@media (min-width: 768px) {
+  .page-grid {
+    grid-template-columns: 1fr 280px;
+    grid-template-areas:
+      "main sidebar"
+      "footer footer";
+  }
+}
+
+/* ===== Desktop: min-width 1024px ===== */
+@media (min-width: 1024px) {
+  .page-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+/* ===== Mobile Nav (max-width 767px) ===== */
+@media (max-width: 767px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    background-color: var(--mocha-mousse);
+    width: 180px;
+    padding: 1rem;
+    border-radius: 8px;
+    gap: 1rem;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* ===== Reduced Motion (Accessibility) ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
